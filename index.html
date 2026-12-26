@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #b78aff;
+    --light-purple: #e0c7ff;
+    --deep-purple: #10091e;
+    --white: #fff8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080511;
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(92, 43, 140, .24), transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(62, 24, 110, .18), transparent 50%),
+        linear-gradient(145deg, #080511, #10091d 55%, #090512);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    opacity: .55;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.5); }
+}
+
+/* MUSIC */
+
+.music-btn {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(220, 185, 255, .55);
+    background: rgba(36, 18, 57, .8);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(175, 110, 255, .2);
+    transition: .3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(190, 135, 255, .6);
+}
+
+.music-btn.playing {
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    50% { box-shadow: 0 0 25px rgba(190, 135, 255, .8); }
+}
+
+/* COMMON */
+
+section {
+    width: 100%;
+    position: relative;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    color: var(--light-purple);
+}
+
+.eyebrow {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #c6a6e8;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px 60px;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: fadeUp 1.5s ease both;
+}
+
+.hero .eyebrow {
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 76px);
+    line-height: 1.15;
+    font-weight: 500;
+    text-shadow: 0 0 35px rgba(177, 117, 255, .2);
+}
+
+.hero h1 span {
+    color: #d4b4ff;
+}
+
+.hero-subtitle {
+    max-width: 560px;
+    margin: 24px auto 35px;
+    color: #c4b6d2;
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.primary-btn {
+    border: 1px solid rgba(226, 194, 255, .7);
+    border-radius: 50px;
+    padding: 14px 32px;
+    color: white;
+    background: linear-gradient(110deg, #7742a9, #a36bce);
+    box-shadow: 0 0 30px rgba(164, 104, 218, .25);
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .35s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(190, 135, 255, .55);
+}
+
+.scroll-note {
+    margin-top: 60px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9583a8;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(54, 25, 82, .14), transparent);
+}
+
+.section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    font-size: 13px;
+    color: #b9a9c8;
+    line-height: 2;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.time-box {
+    width: 105px;
+    padding: 22px 10px;
+    border: 1px solid rgba(196, 151, 255, .25);
+    border-radius: 15px;
+    background: rgba(38, 19, 58, .5);
+    backdrop-filter: blur(10px);
+}
+
+.time-box strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 400;
+    color: #e1c6ff;
+}
+
+.time-box span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aa98bd;
+    margin-top: 7px;
+}
+
+/* BIRTHDAY SURPRISE */
+
+.surprise-section {
+    display: none;
+    padding: 100px 20px 70px;
+    text-align: center;
+    animation: fadeUp 1s ease both;
+}
+
+.surprise-section.show {
+    display: block;
+}
+
+.birthday-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 11vw, 105px);
+    color: #e0c3ff;
+    text-shadow: 0 0 35px rgba(194, 136, 255, .3);
+}
+
+.birthday-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.birthday-date {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 35px 0;
+}
+
+.date-box {
+    width: 80px;
+    height: 85px;
+    border: 1px solid rgba(206, 165, 255, .35);
+    background: rgba(50, 25, 77, .55);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.date-box strong {
+    font-size: 27px;
+    font-weight: 400;
+    color: #e4caff;
+}
+
+.date-box span {
+    font-size: 9px;
+    color: #b9a6ca;
+    letter-spacing: 2px;
+}
+
+.birthday-message {
+    max-width: 570px;
+    margin: 0 auto;
+    color: #c8bad4;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+/* LETTER */
+
+.letter-section {
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.letter-card {
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 38px 35px;
+    border: 1px solid rgba(204, 162, 255, .28);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(47, 24, 69, .7), rgba(20, 12, 34, .8));
+    box-shadow: 0 15px 65px rgba(0, 0, 0, .25);
+    text-align: left;
+}
+
+.letter-card h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #dfc0ff;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.letter-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #d6c9e1;
+    margin-bottom: 16px;
+}
+
+.letter-sign {
+    font-family: 'Great Vibes', cursive;
+    font-size: 31px;
+    color: #d9b9ff;
+    text-align: right;
+    margin-top: 25px;
+}
+
+/* ENTER MY UNIVERSE */
+
+.portal-section {
+    padding: 100px 20px 120px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.portal-section .section-description {
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.portal-wrap {
+    margin: 60px auto 0;
+    width: 250px;
+    height: 250px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.portal-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 98, 255, .3), transparent 68%);
+    filter: blur(12px);
+    animation: portalGlow 3s infinite ease-in-out;
+}
+
+.portal-ring {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 2px solid rgba(211, 174, 255, .85);
+    box-shadow:
+        0 0 12px #a66bff,
+        0 0 35px rgba(175, 105, 255, .7),
+        inset 0 0 25px rgba(175, 105, 255, .5);
+    animation: ringRotate 12s linear infinite;
+}
+
+.portal-ring::before,
+.portal-ring::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(210, 174, 255, .55);
+}
+
+.portal-ring::after {
+    inset: 20px;
+    border-color: rgba(157, 100, 255, .5);
+    transform: rotate(45deg);
+}
+
+.portal-core {
+    position: absolute;
+    width: 142px;
+    height: 142px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 40% 35%, rgba(237, 211, 255, .9), transparent 10%),
+        radial-gradient(circle, #7b3db1 0%, #30104e 55%, #10071c 100%);
+    box-shadow: 0 0 35px rgba(169, 94, 255, .8);
+    animation: corePulse 3s infinite ease-in-out;
+}
+
+.portal-core::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 20%, rgba(20, 7, 38, .4));
+    border: 1px solid rgba(227, 194, 255, .3);
+}
+
+.portal-label {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 12px white;
+    line-height: 1.8;
+}
+
+.portal-wrap:hover {
+    transform: scale(1.07);
+}
+
+.portal-wrap {
+    transition: transform .4s ease;
+}
+
+@keyframes portalGlow {
+    0%, 100% { transform: scale(.9); opacity: .65; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+    0%, 100% { transform: scale(.95); filter: brightness(.9); }
+    50% { transform: scale(1.06); filter: brightness(1.25); }
+}
+
+/* FULL SCREEN UNIVERSE */
+
+.universe {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(110, 51, 168, .28), transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(69, 28, 119, .22), transparent 50%),
+        #080410;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.85);
+    transition: opacity 1.2s ease, transform 1.5s cubic-bezier(.2,.8,.2,1), visibility 1.2s;
+    overflow: hidden;
+}
+
+.universe.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.universe-content {
+    position: relative;
+    z-index: 3;
+    max-width: 850px;
+    animation: universeText 2s .6s both;
+}
+
+.universe-small {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d3b4f6;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.universe-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 125px);
+    line-height: 1.1;
+    color: #efdfff;
+    text-shadow:
+        0 0 15px rgba(232, 197, 255, .8),
+        0 0 45px rgba(172, 107, 255, .8);
+}
+
+.universe-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(27px, 5vw, 48px);
+    letter-spacing: 5px;
+    color: #d6b9ff;
+    margin-top: 15px;
+}
+
+.universe-message {
+    max-width: 580px;
+    margin: 30px auto 0;
+    font-size: 14px;
+    line-height: 2.2;
+    color: #d2c3df;
+    font-weight: 300;
+}
+
+.universe-heart {
+    font-size: 28px;
+    margin-top: 35px;
+    display: inline-block;
+    animation: heartBeat 1.5s infinite;
+}
+
+.close-universe {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(219, 185, 255, .4);
+    color: white;
+    background: rgba(45, 22, 69, .65);
+    cursor: pointer;
+    font-size: 22px;
+}
+
+@keyframes universeText {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+/* PARTICLES */
+
+.cosmic-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -15px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #e4caff;
+    box-shadow: 0 0 10px 2px rgba(193, 135, 255, .7);
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0) scale(.5);
+        opacity: 0;
+    }
+    15% { opacity: .9; }
+    85% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 20px 45px;
+    color: #887696;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: #d5b2ff;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .hero { min-height: 90vh; }
+    .hero-subtitle { font-size: 12px; }
+    .time-box { width: 75px; padding: 17px 7px; }
+    .time-box strong { font-size: 25px; }
+    .letter-card { padding: 28px 22px; }
+    .letter-card p { font-size: 18px; }
+    .portal-wrap { transform: scale(.9); }
+    .portal-wrap:hover { transform: scale(.96); }
+    .universe-message { font-size: 12px; }
+    .universe-small { letter-spacing: 3px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="bgMusic" src="./brooklyn_baby_music.mp3" preload="auto" loop></audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">A little something made with love</p>
+
+        <h1>
+            A Little Surprise for<br>
+            <span>the Prettiest Girl</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Somewhere between the stars and dreams,
+            there's a little surprise waiting just for you.
+        </p>
+
+        <button class="primary-btn" onclick="revealSurprise()">
+            OPEN YOUR SURPRISE ✨
+        </button>
+
+        <p class="scroll-note">SCROLL DOWN TO EXPLORE ↓</p>
+    </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="countdown-section">
+    <p class="eyebrow">A beautiful day is here</p>
+    <h2 class="section-heading">The Countdown to Your Day</h2>
+    <p class="section-description">A little moment worth celebrating forever.</p>
+
+    <div class="countdown" id="countdown">
+        <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+</section>
+
+<!-- BIRTHDAY SURPRISE -->
+
+<section class="surprise-section" id="surprise">
+    <p class="eyebrow">Today is all about you</p>
+
+    <h2 class="birthday-title">Happy Birthday</h2>
+    <h3 class="birthday-name">Bhavya Sri</h3>
+
+    <div class="birthday-date">
+        <div class="date-box"><strong>28</strong><span>DAY</span></div>
+        <div class="date-box"><strong>12</strong><span>MONTH</span></div>
+        <div class="date-box"><strong>2008</strong><span>YEAR</span></div>
+    </div>
+
+    <p class="birthday-message">
+        May your smile always shine brighter than the stars,
+        may your dreams find their way into reality,
+        and may this new chapter bring you endless happiness.
+        You deserve all the beautiful things life has to offer. 💜
+    </p>
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section" id="letter">
+    <p class="eyebrow">A few words from my heart</p>
+    <h2 class="section-heading">A Little Birthday Letter</h2>
+    <p class="section-description">Some feelings are better written than spoken.</p>
+
+    <div class="letter-card">
+        <h3>Dear Brooklyn Baby,</h3>
+
+        <p>
+            On your special day, I just want to wish you a life
+            filled with happiness, laughter, and beautiful memories.
+        </p>
+
+        <p>
+            Keep smiling, keep dreaming, and never stop being
+            the wonderful person you are. I hope this year brings
+            you closer to everything your heart wishes for.
+        </p>
+
+        <p>
+            And no matter how ordinary a day may seem,
+            I hope you always find a reason to smile.
+        </p>
+
+        <p>
+            Happy Birthday once again. May your world always
+            be as beautiful as the universe itself. 💜
+        </p>
+
+        <div class="letter-sign">With warm wishes ✨</div>
+    </div>
+</section>
+
+<!-- ENTER MY UNIVERSE PORTAL -->
+
+<section class="portal-section">
+    <p class="eyebrow">One last little surprise</p>
+    <h2 class="section-heading">There's More Beyond the Stars</h2>
+
+    <p class="section-description">
+        I made a little universe just for you.
+        Ready to see what's waiting inside?
+    </p>
+
+    <div class="portal-wrap" onclick="enterUniverse()" role="button" tabindex="0" aria-label="Enter my universe">
+        <div class="portal-glow"></div>
+        <div class="portal-ring"></div>
+        <div class="portal-core"></div>
+
+        <div class="portal-label">
+            ENTER MY<br>UNIVERSE
+        </div>
+    </div>
+
+    <p class="eyebrow">Tap the portal to enter ✨</p>
+</section>
+
+<!-- FULL SCREEN UNIVERSE -->
+
+<div class="universe" id="universe">
+    <button class="close-universe" onclick="closeUniverse()" aria-label="Close">×</button>
+
+    <div class="cosmic-particles" id="particles"></div>
+
+    <div class="universe-content">
+        <p class="universe-small">A universe made a little brighter by you</p>
+
+        <h1 class="universe-title">Happy Birthday</h1>
+
+        <h2 class="universe-name">BROOKLYN BABY 💜</h2>
+
+        <p class="universe-message">
+            In this endless universe, among billions of stars,
+            there's one beautiful soul worth celebrating.
+            <br><br>
+            May your life always be filled with magic,
+            endless happiness, unforgettable memories,
+            and dreams that shine brighter every day.
+            <br><br>
+            Keep being your beautiful self.
+            The universe is lucky to have you in it. ✨
+        </p>
+
+        <div class="universe-heart">💜</div>
+    </div>
+</div>
+
+<footer>
+    Made with <span>♥</span> and a little bit of magic.
+</footer>
+
+<script>
+
+/* CREATE BACKGROUND STARS */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 130; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+    const size = 1 + Math.random() * 2;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    starsContainer.appendChild(star);
+}
+
+/* MUSIC CONTROL */
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.85;
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicBtn.classList.add("playing");
+            musicBtn.textContent = "♫";
+        } catch (error) {
+            console.log("Music could not start:", error);
+        }
+    } else {
+        music.pause();
+        musicBtn.classList.remove("playing");
+        musicBtn.textContent = "♫";
+    }
+}
+
+/* COUNTDOWN */
+
+function updateCountdown() {
+    const target = new Date(2026, 11, 28, 0, 0, 0).getTime();
+    const now = new Date().getTime();
+    const difference = target - now;
+
+    if (difference <= 0) {
+        document.getElementById("countdown").innerHTML =
+            '<h3 style="font-family:Great Vibes,cursive;font-size:42px;color:#e0c3ff;">The special day is here! 💜</h3>';
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* REVEAL BIRTHDAY SURPRISE */
+
+function revealSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    surprise.classList.add("show");
+
+    surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    if (music.paused) {
+        music.play().then(() => {
+            musicBtn.classList.add("playing");
+        }).catch(() => {
+            // The music button remains available if playback is blocked.
+        });
+    }
+}
+
+/* CREATE COSMIC PARTICLES */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 85; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+    particle.style.animationDelay = (Math.random() * 8) + "s";
+
+    const size = 1 + Math.random() * 3;
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    particleContainer.appendChild(particle);
+}
+
+/* ENTER THE UNIVERSE */
+
+function enterUniverse() {
+    const universe = document.getElementById("universe");
+
+    universe.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    if (music.paused) {
+        music.play().then(() => {
+            musicBtn.classList.add("playing");
+        }).catch(() => {
+            // Playback can be started using the music button.
+        });
+    }
+}
+
+/* CLOSE THE UNIVERSE */
+
+function closeUniverse() {
+    document.getElementById("universe").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+/* KEYBOARD ACCESS */
+
+document.querySelector(".portal-wrap").addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        enterUniverse();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeUniverse();
+    }
+});
+
+</script>
+
+</body>
+</html>
